@@ -1,0 +1,21 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Vite
+node_modules/
+frontend/dist/
+
+# Secrets et réglages locaux
+.env
+.claude/settings.local.json
+
+# Divers
+*.log
+.DS_Store
+Thumbs.db

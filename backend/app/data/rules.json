@@ -1,0 +1,412 @@
+[
+  {
+    "id": "pep8-noms-ambigus",
+    "titre": "Noms à éviter : l, O et I",
+    "source": "PEP 8",
+    "section": "Names to Avoid",
+    "url": "https://peps.python.org/pep-0008/#names-to-avoid",
+    "contenu": "Ne jamais utiliser les caractères l (L minuscule), O (o majuscule) ou I (i majuscule) comme noms de variables d'un seul caractère : dans certaines polices, ils sont impossibles à distinguer des chiffres 1 et 0.",
+    "mots_cles": ["nom", "ambigu", "variable", "l", "lettre", "confusion", "chiffre", "nommage"],
+    "codes": ["E741"]
+  },
+  {
+    "id": "pep8-nommage-fonctions",
+    "titre": "Nommage des fonctions et variables",
+    "source": "PEP 8",
+    "section": "Function and Variable Names",
+    "url": "https://peps.python.org/pep-0008/#function-and-variable-names",
+    "contenu": "Les noms de fonctions et de variables s'écrivent en minuscules, les mots étant séparés par des tirets bas (snake_case) pour améliorer la lisibilité.",
+    "mots_cles": ["nommage", "fonction", "variable", "snake_case", "minuscule", "convention"],
+    "codes": ["N802", "N803", "N806"]
+  },
+  {
+    "id": "pep8-nommage-classes",
+    "titre": "Nommage des classes",
+    "source": "PEP 8",
+    "section": "Class Names",
+    "url": "https://peps.python.org/pep-0008/#class-names",
+    "contenu": "Les noms de classes utilisent la convention CapWords (chaque mot commence par une majuscule, sans séparateur), par exemple CompteBancaire.",
+    "mots_cles": ["classe", "nommage", "capwords", "majuscule", "convention"],
+    "codes": ["N801"]
+  },
+  {
+    "id": "pep8-noms-descriptifs",
+    "titre": "Des noms qui décrivent le rôle",
+    "source": "Bonnes pratiques",
+    "section": "Lisibilité",
+    "url": "https://peps.python.org/pep-0008/#naming-conventions",
+    "contenu": "Un nom doit refléter l'usage de ce qu'il désigne plutôt que son implémentation. Les noms d'une seule lettre sont acceptables pour des compteurs de boucle très courts, mais pas pour des paramètres ou des données métier.",
+    "mots_cles": ["nom", "explicite", "descriptif", "lisibilité", "paramètre", "court"],
+    "codes": ["NOM-COURT"]
+  },
+  {
+    "id": "pep8-longueur-ligne",
+    "titre": "Longueur maximale des lignes",
+    "source": "PEP 8",
+    "section": "Maximum Line Length",
+    "url": "https://peps.python.org/pep-0008/#maximum-line-length",
+    "contenu": "Limiter les lignes à 79 caractères (72 pour les commentaires et docstrings). Des lignes courtes permettent d'ouvrir plusieurs fichiers côte à côte et facilitent la relecture des différences.",
+    "mots_cles": ["ligne", "longueur", "79", "caractères", "largeur"],
+    "codes": ["E501"]
+  },
+  {
+    "id": "pep8-comparaison-none",
+    "titre": "Comparaison aux singletons (None)",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Les comparaisons à des singletons comme None doivent toujours utiliser is ou is not, jamais les opérateurs d'égalité == ou !=, car l'égalité peut être redéfinie par une classe.",
+    "mots_cles": ["none", "comparaison", "is", "égalité", "singleton"],
+    "codes": ["E711"]
+  },
+  {
+    "id": "pep8-comparaison-bool",
+    "titre": "Ne pas comparer un booléen à True ou False",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Ne pas comparer des valeurs booléennes à True ou False avec == : écrire simplement « if condition: » ou « if not condition: ».",
+    "mots_cles": ["booléen", "true", "false", "comparaison", "condition"],
+    "codes": ["E712"]
+  },
+  {
+    "id": "pep8-sequences-vides",
+    "titre": "Tester une séquence vide par sa valeur de vérité",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Pour les séquences (chaînes, listes, tuples), utiliser le fait qu'une séquence vide est fausse : écrire « if not seq: » plutôt que « if len(seq) == 0: ».",
+    "mots_cles": ["séquence", "vide", "len", "liste", "vérité", "condition"],
+    "codes": ["PLC1802", "LEN-COMPARE"]
+  },
+  {
+    "id": "pep8-isinstance",
+    "titre": "Utiliser isinstance() pour tester un type",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Les comparaisons de type doivent utiliser isinstance() plutôt que de comparer directement type(x) à une classe, afin de prendre en compte l'héritage.",
+    "mots_cles": ["type", "isinstance", "comparaison", "héritage"],
+    "codes": ["E721"]
+  },
+  {
+    "id": "pep8-except-nu",
+    "titre": "Éviter les clauses except nues",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Lorsqu'on intercepte une exception, mentionner l'exception précise plutôt qu'une clause « except: » nue. Celle-ci intercepte aussi SystemExit et KeyboardInterrupt, ce qui rend le programme difficile à interrompre et masque les vrais problèmes.",
+    "mots_cles": ["exception", "except", "erreur", "try", "intercepter", "nue"],
+    "codes": ["E722"]
+  },
+  {
+    "id": "bp-exceptions-silencieuses",
+    "titre": "Ne pas ignorer silencieusement les erreurs",
+    "source": "PEP 20",
+    "section": "Zen of Python",
+    "url": "https://peps.python.org/pep-0020/",
+    "contenu": "Le Zen de Python rappelle que les erreurs ne doivent jamais passer silencieusement, sauf si on les fait taire explicitement. Un bloc except contenant seulement pass cache les défauts et complique le diagnostic.",
+    "mots_cles": ["erreur", "silencieux", "pass", "exception", "zen", "masquer"],
+    "codes": ["S110", "BLE001"]
+  },
+  {
+    "id": "pep8-try-minimal",
+    "titre": "Limiter le contenu du bloc try",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Le bloc try doit contenir le minimum de code nécessaire, pour ne pas masquer des erreurs qui n'ont rien à voir avec celle que l'on veut traiter.",
+    "mots_cles": ["try", "exception", "bloc", "minimal"],
+    "codes": ["TRY-LONG"]
+  },
+  {
+    "id": "pep8-return-coherent",
+    "titre": "Instructions return cohérentes",
+    "source": "PEP 8",
+    "section": "Programming Recommendations",
+    "url": "https://peps.python.org/pep-0008/#programming-recommendations",
+    "contenu": "Soit toutes les instructions return d'une fonction renvoient une expression, soit aucune. Si l'une renvoie une valeur, les autres doivent renvoyer explicitement None, et un return explicite doit terminer la fonction.",
+    "mots_cles": ["return", "cohérent", "none", "valeur", "renvoyer"],
+    "codes": ["RET-INCOHERENT", "RET503"]
+  },
+  {
+    "id": "pep8-imports",
+    "titre": "Organisation des importations",
+    "source": "PEP 8",
+    "section": "Imports",
+    "url": "https://peps.python.org/pep-0008/#imports",
+    "contenu": "Les importations se placent en haut du fichier, une par ligne. Les importations avec joker (from module import *) sont à éviter : elles rendent flou l'origine des noms utilisés.",
+    "mots_cles": ["import", "importation", "joker", "étoile", "module"],
+    "codes": ["F403", "E401"]
+  },
+  {
+    "id": "bp-import-inutilise",
+    "titre": "Supprimer les importations inutilisées",
+    "source": "Bonnes pratiques",
+    "section": "Propreté du code",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import/",
+    "contenu": "Une importation jamais utilisée alourdit la lecture, ralentit le chargement et laisse croire à une dépendance qui n'existe pas.",
+    "mots_cles": ["import", "inutilisé", "dépendance", "propreté"],
+    "codes": ["F401"]
+  },
+  {
+    "id": "bp-variable-inutilisee",
+    "titre": "Variables affectées mais jamais utilisées",
+    "source": "Bonnes pratiques",
+    "section": "Propreté du code",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable/",
+    "contenu": "Une variable locale affectée mais jamais lue signale souvent un oubli ou un reste de code mort. Elle doit être utilisée ou supprimée.",
+    "mots_cles": ["variable", "inutilisée", "code mort", "affectation"],
+    "codes": ["F841"]
+  },
+  {
+    "id": "bp-defaut-mutable",
+    "titre": "Valeur par défaut mutable",
+    "source": "Bonnes pratiques",
+    "section": "Pièges classiques",
+    "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
+    "contenu": "Les valeurs par défaut sont évaluées une seule fois, à la définition de la fonction. Une liste ou un dictionnaire par défaut est donc partagé entre tous les appels et conserve ses modifications. On utilise None comme valeur par défaut puis on crée l'objet dans le corps.",
+    "mots_cles": ["défaut", "mutable", "liste", "dictionnaire", "argument", "partagé"],
+    "codes": ["B006"]
+  },
+  {
+    "id": "bp-enumerate",
+    "titre": "Parcourir directement les éléments",
+    "source": "Bonnes pratiques",
+    "section": "Code idiomatique",
+    "url": "https://docs.python.org/3/library/functions.html#enumerate",
+    "contenu": "En Python, on parcourt directement les éléments d'une séquence (for element in sequence). Si l'indice est aussi nécessaire, enumerate() fournit les deux. La forme range(len(sequence)) est moins lisible et source d'erreurs de bornes.",
+    "mots_cles": ["boucle", "range", "len", "indice", "enumerate", "parcours", "idiomatique"],
+    "codes": ["C0200", "SIM-RANGE-LEN"]
+  },
+  {
+    "id": "bp-builtins-sum",
+    "titre": "Préférer les fonctions intégrées (sum, max, min, any, all)",
+    "source": "Bonnes pratiques",
+    "section": "Code idiomatique",
+    "url": "https://docs.python.org/3/library/functions.html",
+    "contenu": "Les fonctions intégrées comme sum(), max(), min(), any() et all() expriment directement l'intention, sont testées et souvent plus rapides qu'une boucle d'accumulation écrite à la main.",
+    "mots_cles": ["sum", "somme", "accumulation", "boucle", "intégrée", "builtin", "max", "min"],
+    "codes": ["ACCUMULATEUR"]
+  },
+  {
+    "id": "bp-masquer-builtin",
+    "titre": "Ne pas masquer les noms intégrés",
+    "source": "Bonnes pratiques",
+    "section": "Pièges classiques",
+    "url": "https://docs.python.org/3/library/functions.html",
+    "contenu": "Nommer une variable list, dict, str, sum, max, id ou input masque la fonction intégrée du même nom dans la portée concernée et provoque des erreurs déroutantes plus loin dans le code.",
+    "mots_cles": ["builtin", "intégré", "masquer", "list", "dict", "str", "sum", "nom"],
+    "codes": ["A001", "A002", "W0622"]
+  },
+  {
+    "id": "pep257-docstrings",
+    "titre": "Documenter les fonctions publiques (docstrings)",
+    "source": "PEP 257",
+    "section": "What is a Docstring?",
+    "url": "https://peps.python.org/pep-0257/",
+    "contenu": "Toute fonction, classe ou module public devrait avoir une docstring : une chaîne placée en première instruction, qui résume en une ligne ce que fait l'objet, puis détaille si nécessaire les paramètres, la valeur de retour et les exceptions levées.",
+    "mots_cles": ["docstring", "documentation", "fonction", "classe", "commentaire"],
+    "codes": ["D103", "D101", "D100"]
+  },
+  {
+    "id": "pep484-annotations",
+    "titre": "Annotations de types",
+    "source": "PEP 484",
+    "section": "Type Hints",
+    "url": "https://peps.python.org/pep-0484/",
+    "contenu": "Les annotations de types documentent les paramètres et la valeur de retour attendus. Elles ne changent pas l'exécution, mais permettent aux éditeurs et aux vérificateurs comme mypy de détecter des incohérences.",
+    "mots_cles": ["type", "annotation", "typage", "mypy", "signature"],
+    "codes": ["ANN001", "ANN201"]
+  },
+  {
+    "id": "pep20-simple",
+    "titre": "Le simple vaut mieux que le complexe",
+    "source": "PEP 20",
+    "section": "Zen of Python",
+    "url": "https://peps.python.org/pep-0020/",
+    "contenu": "Le Zen de Python privilégie le simple au complexe et le plat à l'imbriqué. Une fonction très ramifiée ou profondément imbriquée est plus difficile à comprendre, à tester et à modifier.",
+    "mots_cles": ["simple", "complexe", "imbriqué", "zen", "complexité", "branches"],
+    "codes": ["C901", "IMBRICATION"]
+  },
+  {
+    "id": "pep20-lisibilite",
+    "titre": "La lisibilité compte",
+    "source": "PEP 20",
+    "section": "Zen of Python",
+    "url": "https://peps.python.org/pep-0020/",
+    "contenu": "Le code est lu bien plus souvent qu'il n'est écrit. L'explicite vaut mieux que l'implicite, et la lisibilité est un critère de qualité à part entière.",
+    "mots_cles": ["lisibilité", "explicite", "implicite", "zen", "lecture"],
+    "codes": []
+  },
+  {
+    "id": "bp-responsabilite-unique",
+    "titre": "Fonctions courtes à responsabilité unique",
+    "source": "Bonnes pratiques",
+    "section": "Conception",
+    "url": "https://peps.python.org/pep-0020/",
+    "contenu": "Une fonction devrait faire une seule chose. Au-delà d'une cinquantaine de lignes, il est souvent préférable de la découper en sous-fonctions nommées, plus faciles à tester et à réutiliser.",
+    "mots_cles": ["fonction", "longue", "responsabilité", "découper", "taille"],
+    "codes": ["FONCTION-LONGUE"]
+  },
+  {
+    "id": "bp-trop-arguments",
+    "titre": "Limiter le nombre de paramètres",
+    "source": "Bonnes pratiques",
+    "section": "Conception",
+    "url": "https://docs.astral.sh/ruff/rules/too-many-arguments/",
+    "contenu": "Une fonction qui reçoit beaucoup de paramètres est difficile à appeler correctement. On peut regrouper les paramètres liés dans une structure (dataclass, dictionnaire) ou découper la fonction.",
+    "mots_cles": ["paramètres", "arguments", "nombre", "signature", "dataclass"],
+    "codes": ["PLR0913"]
+  },
+  {
+    "id": "bp-global",
+    "titre": "Éviter l'instruction global",
+    "source": "Bonnes pratiques",
+    "section": "Conception",
+    "url": "https://docs.python.org/3/reference/simple_stmts.html#the-global-statement",
+    "contenu": "Modifier une variable globale depuis une fonction crée des dépendances cachées : le résultat dépend de l'ordre des appels. Préférer passer les valeurs en paramètres et les renvoyer.",
+    "mots_cles": ["global", "variable", "effet de bord", "état", "dépendance"],
+    "codes": ["PLW0603"]
+  },
+  {
+    "id": "sec-eval",
+    "titre": "Ne pas utiliser eval() ni exec() sur des données externes",
+    "source": "Sécurité",
+    "section": "Bonnes pratiques de sécurité",
+    "url": "https://docs.python.org/3/library/functions.html#eval",
+    "contenu": "eval() et exec() exécutent n'importe quel code Python. Appliqués à une saisie utilisateur ou à des données externes, ils permettent l'exécution de code arbitraire. Pour lire une valeur littérale, utiliser ast.literal_eval() ou une conversion explicite (int, float, json.loads).",
+    "mots_cles": ["eval", "exec", "sécurité", "injection", "saisie"],
+    "codes": ["S307", "S102"]
+  },
+  {
+    "id": "bp-with-open",
+    "titre": "Ouvrir les fichiers avec with",
+    "source": "Bonnes pratiques",
+    "section": "Gestion des ressources",
+    "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files",
+    "contenu": "Le gestionnaire de contexte with garantit la fermeture du fichier, même si une exception survient. Sans lui, un oubli de close() peut laisser des ressources ouvertes ou des données non écrites.",
+    "mots_cles": ["fichier", "open", "with", "fermer", "ressource", "close"],
+    "codes": ["SIM115"]
+  },
+  {
+    "id": "bp-division-zero",
+    "titre": "Anticiper les cas limites (division par zéro, liste vide)",
+    "source": "Bonnes pratiques",
+    "section": "Fiabilité",
+    "url": "https://docs.python.org/3/library/exceptions.html#ZeroDivisionError",
+    "contenu": "Diviser par la longueur d'une séquence, ou accéder à son premier élément, échoue si elle est vide. Il faut décider explicitement du comportement attendu : lever une exception claire (ValueError), renvoyer une valeur par défaut ou documenter la précondition.",
+    "mots_cles": ["division", "zéro", "vide", "liste", "cas limite", "len", "indice"],
+    "codes": ["DIV-LEN", "INDEX-VIDE"]
+  },
+  {
+    "id": "bp-modif-iteration",
+    "titre": "Ne pas modifier une liste pendant qu'on la parcourt",
+    "source": "Bonnes pratiques",
+    "section": "Pièges classiques",
+    "url": "https://docs.python.org/3/tutorial/datastructures.html",
+    "contenu": "Ajouter ou retirer des éléments d'une liste pendant qu'on la parcourt décale les indices : des éléments sont sautés ou traités deux fois. On parcourt une copie, ou on construit une nouvelle liste (compréhension).",
+    "mots_cles": ["liste", "modifier", "parcours", "remove", "append", "boucle", "copie"],
+    "codes": ["B909", "MODIF-ITERATION"]
+  },
+  {
+    "id": "bp-boucle-infinie",
+    "titre": "Toute boucle while True doit avoir une sortie",
+    "source": "Bonnes pratiques",
+    "section": "Fiabilité",
+    "url": "https://docs.python.org/3/reference/compound_stmts.html#the-while-statement",
+    "contenu": "Une boucle while True sans break, return ni exception ne se termine jamais. Il faut une condition de sortie atteignable.",
+    "mots_cles": ["boucle", "infinie", "while", "break", "sortie"],
+    "codes": ["BOUCLE-INFINIE"]
+  },
+  {
+    "id": "bp-input-conversion",
+    "titre": "Valider les saisies utilisateur",
+    "source": "Bonnes pratiques",
+    "section": "Fiabilité",
+    "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions",
+    "contenu": "Convertir directement input() avec int() ou float() lève ValueError si l'utilisateur saisit autre chose qu'un nombre. On encadre la conversion par un try/except ValueError et on redemande la saisie.",
+    "mots_cles": ["input", "saisie", "int", "float", "conversion", "valueerror", "utilisateur"],
+    "codes": ["INPUT-CONVERSION"]
+  },
+  {
+    "id": "bp-code-inaccessible",
+    "titre": "Code inaccessible",
+    "source": "Bonnes pratiques",
+    "section": "Propreté du code",
+    "url": "https://docs.python.org/3/reference/simple_stmts.html#the-return-statement",
+    "contenu": "Les instructions placées après un return, raise, break ou continue dans le même bloc ne sont jamais exécutées. C'est souvent le signe d'une erreur de logique ou d'indentation.",
+    "mots_cles": ["inaccessible", "return", "mort", "après", "indentation"],
+    "codes": ["CODE-INACCESSIBLE"]
+  },
+  {
+    "id": "bp-is-litteral",
+    "titre": "Ne pas comparer des littéraux avec is",
+    "source": "Bonnes pratiques",
+    "section": "Pièges classiques",
+    "url": "https://docs.python.org/3/reference/expressions.html#is-not",
+    "contenu": "L'opérateur is compare l'identité des objets, pas leur valeur. Comparer un nombre ou une chaîne avec is donne des résultats qui dépendent de l'implémentation. Utiliser == pour comparer des valeurs.",
+    "mots_cles": ["is", "littéral", "identité", "égalité", "comparaison"],
+    "codes": ["F632"]
+  },
+  {
+    "id": "bp-assert-tuple",
+    "titre": "assert avec un tuple est toujours vrai",
+    "source": "Bonnes pratiques",
+    "section": "Pièges classiques",
+    "url": "https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement",
+    "contenu": "assert (condition, message) teste un tuple non vide, qui est toujours vrai : l'assertion ne peut jamais échouer. La forme correcte est assert condition, message.",
+    "mots_cles": ["assert", "tuple", "parenthèses", "toujours vrai"],
+    "codes": ["F631"]
+  },
+  {
+    "id": "bp-return-bool",
+    "titre": "Renvoyer directement une condition",
+    "source": "Bonnes pratiques",
+    "section": "Code idiomatique",
+    "url": "https://docs.astral.sh/ruff/rules/needless-bool/",
+    "contenu": "« if condition: return True else: return False » s'écrit simplement « return condition » (ou « return bool(condition) »). Le code est plus court et l'intention plus claire.",
+    "mots_cles": ["return", "true", "false", "booléen", "condition", "simplifier"],
+    "codes": ["SIM103"]
+  },
+  {
+    "id": "bp-fstring",
+    "titre": "Formater les chaînes avec les f-strings",
+    "source": "Bonnes pratiques",
+    "section": "Code idiomatique",
+    "url": "https://peps.python.org/pep-0498/",
+    "contenu": "Les f-strings (PEP 498) sont la manière la plus lisible d'insérer des valeurs dans une chaîne, plutôt que la concaténation avec + et str() ou l'opérateur %.",
+    "mots_cles": ["chaîne", "format", "fstring", "concaténation", "str"],
+    "codes": ["UP031", "UP032", "CONCAT-STR"]
+  },
+  {
+    "id": "bp-nom-indefini",
+    "titre": "Nom non défini",
+    "source": "Bonnes pratiques",
+    "section": "Erreurs",
+    "url": "https://docs.python.org/3/library/exceptions.html#NameError",
+    "contenu": "Utiliser un nom qui n'a été ni défini, ni importé provoque une NameError à l'exécution de la ligne. C'est souvent une faute de frappe ou un import oublié.",
+    "mots_cles": ["nom", "indéfini", "nameerror", "faute de frappe", "import"],
+    "codes": ["F821"]
+  },
+  {
+    "id": "pep8-espaces",
+    "titre": "Espaces superflus et indentation",
+    "source": "PEP 8",
+    "section": "Whitespace in Expressions and Statements",
+    "url": "https://peps.python.org/pep-0008/#whitespace-in-expressions-and-statements",
+    "contenu": "Utiliser 4 espaces par niveau d'indentation, ne pas mélanger tabulations et espaces, et éviter les espaces en fin de ligne qui polluent les différences entre versions.",
+    "mots_cles": ["espace", "indentation", "tabulation", "fin de ligne", "blanc"],
+    "codes": ["W291", "W293", "E101", "W191"]
+  },
+  {
+    "id": "pep8-plusieurs-instructions",
+    "titre": "Une instruction par ligne",
+    "source": "PEP 8",
+    "section": "Other Recommendations",
+    "url": "https://peps.python.org/pep-0008/#other-recommendations",
+    "contenu": "Les instructions composées sur une même ligne (if x: y, ou a = 1; b = 2) sont déconseillées : une instruction par ligne rend le flux plus facile à suivre.",
+    "mots_cles": ["instruction", "ligne", "point-virgule", "composée"],
+    "codes": ["E701", "E702", "E703"]
+  }
+]
