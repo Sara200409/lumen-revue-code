@@ -23,7 +23,8 @@ if (-not (Test-Path $py)) {
     & $py -m pip install -q -r (Join-Path $back "requirements.txt")
 }
 
-if (-not (Test-Path (Join-Path $front "node_modules"))) {
+$needNode = $Dev -or -not (Test-Path (Join-Path $front "dist\index.html"))
+if ($needNode -and -not (Test-Path (Join-Path $front "node_modules"))) {
     Write-Host "Installation des dépendances de l'interface..." -ForegroundColor Cyan
     Push-Location $front; npm install; Pop-Location
 }

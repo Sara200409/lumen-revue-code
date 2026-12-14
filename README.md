@@ -6,11 +6,17 @@ Il combine une **analyse statique déterministe** (AST, Ruff, règles expertes) 
 
 ## Démarrage rapide (Windows)
 
+Prérequis : **Python 3.11 ou plus récent**. L'interface est déjà compilée (`frontend/dist`), Node.js n'est donc nécessaire que pour le mode développement.
+
 ```powershell
 .\start.ps1
 ```
 
-Le script crée l'environnement Python, installe les dépendances, compile l'interface et ouvre `http://localhost:8000`.
+Le script crée l'environnement Python, installe les dépendances et ouvre `http://localhost:8000`. Si PowerShell bloque l'exécution du script, lancez :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\start.ps1
+```
 
 Pour activer le modèle de langage local (facultatif, sinon le moteur expert suffit) :
 
